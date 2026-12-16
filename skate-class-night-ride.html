@@ -1,10 +1,4 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Skate Class Night Ride 123 — Nizhny Novgorod</title>
-<style>html,body{margin:0;background:#000}body{--sh123-page-bg:#000}</style>
+<style>html,body{margin:0;background:#000;touch-action:manipulation;-webkit-text-size-adjust:100%}body{--sh123-page-bg:#000}</style>
 </head>
 <body>
 
@@ -12,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-#sh123,#sh123 *{box-sizing:border-box}
+#sh123,#sh123 *{box-sizing:border-box;-webkit-user-select:none;user-select:none}
 #sh123{
  --st:0px;--sb:0px;--sl:0px;--sr:0px;--board-h:500px;
  position:relative;isolation:isolate;width:100%;padding:16px 12px;
@@ -276,6 +270,18 @@
 
 <script>
 (function(){
+let m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}
+m.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
+const o={passive:false},pd=e=>{if(e.cancelable)e.preventDefault();};
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(n=>document.addEventListener(n,pd,o));
+let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<320&&!(e.target.closest&&e.target.closest('button,a')))pd(e);lt=n;},o);
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)pd(e);},o);
+addEventListener('wheel',e=>{if(e.ctrlKey)pd(e);},o);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))pd(e);});
+})();
+</script>
+<script>
+(function(){
 "use strict";
 function init(){
 const root=document.getElementById("sh123");
@@ -320,7 +326,7 @@ const URLS={
  dc:"https://static.tildacdn.com/tild3634-6230-4465-b630-316130326161/DC.svg",
  sk:"https://static.tildacdn.com/tild3330-6265-4565-a534-666663313461/photo.svg",
  nodo:"https://static.tildacdn.com/tild3337-3636-4236-b038-356139316338/_logo-nodo.svg",
- xleb:"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%2728%27%20y%3D%2754%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%271%27%20fill%3D%27%237a4a28%27%2F%3E%3Cpath%20d%3D%27M32%206l11%2016h-6l12%2016h-8l13%2017H10l13-17h-8l12-16h-6z%27%20fill%3D%27%231e9150%27%20stroke%3D%27%230b5a31%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M32%206l-7%2010h14zM26%2028l-4%206h20l-4-6z%27%20fill%3D%27%23fff%27%20opacity%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M32%200l2%204%204%20.5-3%203%20.8%204.3L32%209.5l-3.8%202.3.8-4.3-3-3%204-.5z%27%20fill%3D%27%23ffd54a%27%2F%3E%3Cg%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2738%27%20r%3D%272.4%27%20fill%3D%27%23ff4d5e%27%2F%3E%3Ccircle%20cx%3D%2739%27%20cy%3D%2744%27%20r%3D%272.4%27%20fill%3D%27%23ffd54a%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2750%27%20r%3D%272.4%27%20fill%3D%27%235cf0ff%27%2F%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2724%27%20r%3D%272%27%20fill%3D%27%23ff7ad9%27%2F%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%2752%27%20r%3D%272.4%27%20fill%3D%27%23ff4d5e%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+ xleb:"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%2728%27%20y%3D%2754%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%271%27%20fill%3D%27%237a4a28%27%2F%3E%3Cpath%20d%3D%27M32%206l11%2016h-6l12%2016h-8l13%2017H10l13-17h-8l12-16h-6z%27%20fill%3D%27%231e9150%27%20stroke%3D%27%230b5a31%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M32%206l-7%2010h14zM26%2028l-4%206h20l-4-6z%27%20fill%3D%27%23fff%27%20opacity%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M32%200l2%204%204%20.5-3%203%20.8%204.3L32%209.5l-3.8%202.3.8-4.3-3-3%204-.5z%27%20fill%3D%27%23ffd54a%27%2F%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2738%27%20r%3D%272.4%27%20fill%3D%27%23ff4d5e%27%2F%3E%3Ccircle%20cx%3D%2739%27%20cy%3D%2744%27%20r%3D%272.4%27%20fill%3D%27%23ffd54a%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2750%27%20r%3D%272.4%27%20fill%3D%27%235cf0ff%27%2F%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2724%27%20r%3D%272%27%20fill%3D%27%23ff7ad9%27%2F%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%2752%27%20r%3D%272.4%27%20fill%3D%27%23ff4d5e%27%2F%3E%3C%2Fsvg%3E",
  fise:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff0a8%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ffc83d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0951a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M32%205.5l7.9%2016.6%2018.1%202.4-13.3%2012.6%203.4%2018-16.1-8.9-16.1%208.9%203.4-18L6%2024.5l18.1-2.4z%22%20fill%3D%22url%28%23s%29%22%20stroke%3D%22%23fff3c4%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2012l5%2010.6%22%20stroke%3D%22%23ffffff99%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
 };
 const names=["DC","Скейтборд","Шлем","Колёса","Подвеска","Кеды DC","Худи","Наколенники","Скейт Класс","NODO","Ёлка","Звезда"];
@@ -875,6 +881,7 @@ function scheduleMusic(){
  }
 }
 function sfx(type,x=210){
+ if(type==="land")haptic("soft");else if(["combo","heal","fise","finish"].includes(type))notify(type==="finish"?"warning":"success");else if(type==="bark")haptic("rigid");
  if(!audio||audio.state!=="running"||!soundOn)return;
  const at=audio.currentTime,pan=(x-210)/210;
  if(type==="jump"){noise(.025,.3,900,fxBus,at,pan);noise(.065,.13,2100,fxBus,at+.02,pan);tone(125,.045,.05,"triangle",fxBus,at,60);}
@@ -944,12 +951,19 @@ function exitGame(){
 root.addEventListener("contextmenu",e=>{if(locked)e.preventDefault();});
 root.addEventListener("gesturestart",e=>{if(locked&&e.cancelable)e.preventDefault();},{passive:false});
 document.addEventListener("fullscreenchange",()=>{if(locked&&!document.fullscreenElement&&state==="play")pause();resize();});
-function haptic(s){try{if(tgVersion("6.1"))tg.HapticFeedback.impactOccurred(s||"light");}catch(e){}}
-function collisionHaptic(){
- if(tgVersion("6.1")&&tg.HapticFeedback){haptic("heavy");setTimeout(()=>haptic("rigid"),110);setTimeout(()=>haptic("heavy"),220);}
- else try{if(navigator.vibrate)navigator.vibrate([65,55,65,55,65]);}catch(e){}
+function hv(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function haptic(s){
+ try{if(tgVersion("6.1")&&tg.HapticFeedback){tg.HapticFeedback.impactOccurred(s||"light");return;}}catch(e){}
+ hv(({light:8,soft:6,medium:16,heavy:28,rigid:12})[s||"light"]||10);
 }
-
+function notify(k){
+ try{if(tgVersion("6.1")&&tg.HapticFeedback){tg.HapticFeedback.notificationOccurred(k);return;}}catch(e){}
+ hv(k==="success"?[14,40,14]:k==="warning"?[30,50,30]:[40,40,40,40,40]);
+}
+function collisionHaptic(){
+ if(tgVersion("6.1")&&tg.HapticFeedback){haptic("heavy");setTimeout(()=>haptic("rigid"),110);setTimeout(()=>haptic("heavy"),220);setTimeout(()=>notify("error"),330);}
+ else hv([65,55,65,55,65]);
+}
 /* Комбо: исходные очки не заменяются, добавляется бонус. */
 function comboMultiplier(){return 1+Math.min(2.5,Math.max(0,comboCount-1)*.2+Math.max(0,comboKinds.size-1)*.15);}
 function comboAction(kind,base,name){
@@ -1128,7 +1142,7 @@ function lamps(){
  lampLoop(y=>[70,240].forEach(o=>{
   const ly=y+o;if(ly<-20||ly>H+90)return;
   const fl=reduced?1:.85+.15*Math.sin(visualTime*7+ly);
-  ctx.globalAlpha=.6*fl;ctx.drawImage(warmLight,86-70,ly-55-70,140,140);ctx.drawImage(warmLight,420-86-70,ly-55-70,140,140);ctx.globalAlpha=1;
+  ctx.globalAlpha=.6*fl;ctx.drawImage(warmLight,16,ly-125,140,140);ctx.drawImage(warmLight,264,ly-125,140,140);ctx.globalAlpha=1;
   ctx.drawImage(lampSprite,57,ly-82,34,84);ctx.save();ctx.translate(420,0);ctx.scale(-1,1);ctx.drawImage(lampSprite,57,ly-82,34,84);ctx.restore();
   for(let i=0;i<4;i++){const q=(i+1)/5,a=.3+.7*Math.max(0,Math.sin(visualTime*3+i*2+ly)),col=winterPal[i].bulbs[i],bx=63+q*22,by=ly-76+Math.sin(q*3)*1.5;
    [bx,420-bx].forEach(px=>{ctx.globalAlpha=a;if(fancyLights)ctx.drawImage(bulbGlow[col],px-6,by-6,12,12);ctx.fillStyle=col;ctx.beginPath();ctx.arc(px,by,1.5,0,6.283);ctx.fill();});}
@@ -1137,7 +1151,7 @@ function lamps(){
 }
 function garlands(){
  lampLoop((y,k)=>{
-  if(((k%3)+3)%3)return;const hy=y+70-76;if(hy<-40||hy>H+30)return;
+  if(((k%3)+3)%3)return;const hy=y-6;if(hy<-40||hy>H+30)return;
   ctx.beginPath();for(let i=0;i<=24;i++){const q=i/24,x=86+q*248,yy=hy+Math.sin(q*Math.PI)*20;i?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}
   ctx.strokeStyle="#0b2a1c";ctx.lineWidth=1.3;ctx.stroke();
   for(let i=1;i<18;i++){const q=i/18,x=86+q*248,yy=hy+Math.sin(q*Math.PI)*20+2,col=winterPal[i%4].bulbs[i%4],a=reduced?1:.25+.75*Math.max(0,Math.sin(visualTime*4+i*1.9));
@@ -1829,8 +1843,7 @@ names.forEach((name,id)=>{
 [
  {key:"dc",title:"DC Shoes",url:"https://www.brd.ru/brand/dc-shoes"},
  {key:"nodo",title:"NODO",url:"https://nodostore.ru/"},
- {key:"xleb",title:"Ёлка"},
- {key:"fise",title:"Звезда"},{key:"sk",title:"Скейт Класс"}
+ {key:"sk",title:"Скейт Класс"}
 ].forEach(p=>{
  const el=document.createElement(p.url?"a":"div");el.className="partner";
  if(p.url){el.href=p.url;el.target="_blank";el.rel="noopener noreferrer";}el.setAttribute("aria-label",p.title);
@@ -1867,5 +1880,3 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize).catch(
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
 </script>
-</body>
-</html>
