@@ -1,3 +1,12 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Skate Class Night Ride</title>
+</head>
+<body>
 <style>html,body{margin:0;background:#000;touch-action:manipulation;-webkit-text-size-adjust:100%}body{--sh123-page-bg:#000}</style>
 </head>
 <body>
@@ -301,6 +310,9 @@ root.querySelectorAll("*").forEach(el=>Array.from(el.attributes||[]).forEach(a=>
 }));
 const set=(attr,value)=>{const el=ui[attr];if(el&&el.textContent!==String(value))el.textContent=value;};
 const tg=window.Telegram&&window.Telegram.WebApp,inTelegram=!!(tg&&tg.initData);
+const embedded=window.parent!==window;let embSafe={};
+const post=o=>{try{parent.postMessage(Object.assign({sh123:1},o),"*");}catch(e){}};
+window.addEventListener("message",e=>{const d=e.data;if(embedded&&e.source===parent&&d&&d.sh123s){embSafe=d.s||{};safeArea();resize();}});
 const isAndroid=/android/i.test(navigator.userAgent);
 const W=420,H=700,L=69,R=351,PY=548,LANES=[116,210,304],PPM=39;
 const CFG={
@@ -907,7 +919,7 @@ let locked=false,saved=[],savedY=0,placeholder=null,screenEpoch=0;
 let swipeChanged=false,restoreSwipe=true,tgFullscreenOwned=false;
 function tgVersion(v){try{return inTelegram&&tg.isVersionAtLeast(v);}catch(e){return false;}}
 function safeArea(){
- const a=inTelegram&&tg.safeAreaInset||{},b=inTelegram&&tg.contentSafeAreaInset||{};
+ const a=(inTelegram&&tg.safeAreaInset)||embSafe,b=inTelegram&&tg.contentSafeAreaInset||{};
  [["top","st"],["bottom","sb"],["left","sl"],["right","sr"]].forEach(([s,p])=>root.style.setProperty("--"+p,Math.max(Number(a[s])||0,Number(b[s])||0)+"px"));
 }
 function setStyle(el,p,v){saved.push([el,p,el.style.getPropertyValue(p),el.style.getPropertyPriority(p)]);el.style.setProperty(p,v,"important");}
@@ -937,14 +949,14 @@ function releaseFullscreen(){
  }
 }
 function requestScreen(){
- const epoch=++screenEpoch;lock();set("data-screen-note","Поле — управление");
+ const epoch=++screenEpoch;lock();if(embedded){post({k:"fs",v:1});return;}set("data-screen-note","Поле — управление");
  if(tgVersion("8.0")&&tg.requestFullscreen){try{if(!tg.isFullscreen){tgFullscreenOwned=true;tg.requestFullscreen();}return;}catch(e){}}
  const fn=root.requestFullscreen||root.webkitRequestFullscreen;
  if(fn)try{const p=fn.call(root);if(p&&p.then)p.then(()=>{if(epoch!==screenEpoch)releaseFullscreen();else resize();}).catch(()=>set("data-screen-note","Развёрнутый экран"));}catch(e){}
 }
 function exitGame(){
  if(["play","pause"].includes(state))finish("Выход из игры",true);else if(state==="ending")showResults();
- ++screenEpoch;releaseFullscreen();try{if(tgFullscreenOwned&&tg.exitFullscreen)tg.exitFullscreen();}catch(e){}
+ ++screenEpoch;if(embedded)post({k:"fs",v:0});releaseFullscreen();try{if(tgFullscreenOwned&&tg.exitFullscreen)tg.exitFullscreen();}catch(e){}
  tgFullscreenOwned=false;state="ready";root.classList.add("menu-mode");overlay.hidden=true;unlock();hud();syncAudio();
 }
 ["touchmove","wheel"].forEach(n=>document.addEventListener(n,e=>{if(locked&&e.cancelable)e.preventDefault();},{passive:false,capture:true}));
@@ -953,15 +965,17 @@ root.addEventListener("gesturestart",e=>{if(locked&&e.cancelable)e.preventDefaul
 document.addEventListener("fullscreenchange",()=>{if(locked&&!document.fullscreenElement&&state==="play")pause();resize();});
 function hv(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
 function haptic(s){
+ if(embedded){post({k:"i",v:s||"light"});return;}
  try{if(tgVersion("6.1")&&tg.HapticFeedback){tg.HapticFeedback.impactOccurred(s||"light");return;}}catch(e){}
  hv(({light:8,soft:6,medium:16,heavy:28,rigid:12})[s||"light"]||10);
 }
 function notify(k){
+ if(embedded){post({k:"n",v:k});return;}
  try{if(tgVersion("6.1")&&tg.HapticFeedback){tg.HapticFeedback.notificationOccurred(k);return;}}catch(e){}
  hv(k==="success"?[14,40,14]:k==="warning"?[30,50,30]:[40,40,40,40,40]);
 }
 function collisionHaptic(){
- if(tgVersion("6.1")&&tg.HapticFeedback){haptic("heavy");setTimeout(()=>haptic("rigid"),110);setTimeout(()=>haptic("heavy"),220);setTimeout(()=>notify("error"),330);}
+ if(embedded||tgVersion("6.1")&&tg.HapticFeedback){haptic("heavy");setTimeout(()=>haptic("rigid"),110);setTimeout(()=>haptic("heavy"),220);setTimeout(()=>notify("error"),330);}
  else hv([65,55,65,55,65]);
 }
 /* Комбо: исходные очки не заменяются, добавляется бонус. */
@@ -1814,6 +1828,7 @@ root.querySelectorAll("[data-start]").forEach(btn=>btn.addEventListener("click",
  const resume=state==="pause";root.classList.remove("menu-mode");requestScreen();initAudio();haptic("medium");if(resume)play();else reset();
 }));
 
+$("[data-exit]").addEventListener("click",()=>{if(embedded)post({k:"exit"});});
 $("[data-audio]").addEventListener("click",function(){
  soundOn=!soundOn;initAudio();if(master)master.gain.setTargetAtTime(soundOn?.82:0,audio.currentTime,.03);
  this.textContent=soundOn?"♫ ЗВУК ВКЛ.":"♫ ЗВУК ВЫКЛ.";this.setAttribute("aria-pressed",String(soundOn));
@@ -1874,9 +1889,11 @@ window.SH123=Object.freeze({
   return {level:p.index+1,start:p.at,next:p.nextAt,speedKmh:p.mps*3.6,obstacleInterval:p.gap,maxCars:p.cars,doublePedestrianProbability:p.peds};
  }
 });
-safeArea();hud();requestAnimationFrame(frame);
+safeArea();hud();requestAnimationFrame(frame);if(embedded)post({k:"ready"});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize).catch(()=>{});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
 </script>
+</body>
+</html>
