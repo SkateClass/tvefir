@@ -148,19 +148,6 @@
 #sh123 .overlay.finish .cell{animation:shCell .5s both;animation-delay:calc(var(--i)*65ms + 120ms)}
 @keyframes shReveal{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes shCell{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#sh123-splash{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#3847733d,#0f121fc2 38%,#07080d 78%);overflow:hidden;opacity:1;transition:opacity .45s ease}
-#sh123-splash.hide{opacity:0;pointer-events:none}
-#sh123-splash .orbit{position:absolute;width:min(58vw,260px);height:min(58vw,260px);animation:shOrbit 1.7s cubic-bezier(.53,.01,.32,1) both}
-#sh123-splash .dot{position:absolute;width:clamp(22px,7.4vw,42px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 33% 28%,#fff,#fff 24%,#d2e2ffd9 52%,#9cbcff8a 77%,#ffffff2e);box-shadow:inset 2px 2px 7px #ffffffd1,0 0 15px #ffffffb8,0 0 28px #93bcff55}
-#sh123-splash .dot:nth-child(1){left:50%;top:0;transform:translateX(-50%)}
-#sh123-splash .dot:nth-child(2){right:0;top:50%;transform:translateY(-50%)}
-#sh123-splash .dot:nth-child(3){left:50%;bottom:0;transform:translateX(-50%)}
-#sh123-splash .dot:nth-child(4){left:0;top:50%;transform:translateY(-50%)}
-#sh123-splash .flash{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 24px 8px #fffffff2,0 0 70px 24px #a6caff80;animation:shFlash 2.8s ease both}
-#sh123-splash .splash-logo{position:relative;width:min(68vw,290px);max-height:150px;object-fit:contain;animation:shIntroLogo 2.8s ease both}
-@keyframes shOrbit{0%{opacity:0;transform:rotate(-38deg) scale(.48)}20%{opacity:1;transform:rotate(28deg) scale(.88)}55%{opacity:1;transform:rotate(172deg) scale(1.05)}75%{opacity:1;transform:rotate(270deg) scale(1.12)}100%{opacity:0;transform:rotate(360deg) scale(0)}}
-@keyframes shFlash{0%,52%{opacity:0;transform:scale(0)}59%{opacity:1;transform:scale(2)}67%{opacity:.7;transform:scale(28)}80%,100%{opacity:0;transform:scale(42)}}
-@keyframes shIntroLogo{0%,59%{opacity:0;transform:scale(.72)}67%{opacity:1;transform:scale(1.06)}74%,95%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.98)}}
 @media(max-width:350px){
  #sh123 .logo{width:54px;height:40px}
  #sh123 .name{font-size:24px}
@@ -172,17 +159,9 @@
  #sh123 .dialog{padding:11px 8px}
 }
 @media(prefers-reduced-motion:reduce){
- #sh123 *,#sh123-splash *{animation:none!important;transition:none!important}
- #sh123-splash .orbit,#sh123-splash .flash{display:none}
- #sh123-splash .splash-logo{opacity:1}
+ #sh123 *{animation:none!important;transition:none!important}
 }
 </style>
-
-<div id="sh123-splash" role="status" aria-label="Загрузка Skate Class Night Ride">
- <div class="orbit" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
- <div class="flash" aria-hidden="true"></div>
- <img class="splash-logo" src="https://static.tildacdn.com/tild3134-6235-4562-a336-393462373438/-DC-.png" alt="SK8CLASS × DC">
-</div>
 
 <section id="sh123" class="menu-mode" aria-label="Skate Class Night Ride">
 <div class="shell">
@@ -1867,13 +1846,6 @@ names.forEach((name,id)=>{
  el.appendChild(img);el.addEventListener("click",()=>{haptic("medium");setTimeout(()=>haptic("rigid"),72);setTimeout(()=>haptic("medium"),155);});
  $("[data-partners]").appendChild(el);
 });
-const splash=document.getElementById("sh123-splash");
-if(splash){
- document.body.appendChild(splash);const img=splash.querySelector(".splash-logo");
- img.onerror=()=>{img.style.display="none";const el=document.createElement("div");el.textContent="SK8CLASS";el.style.cssText="color:white;font-size:40px;font-family:Barlow Condensed,Arial;font-weight:800";splash.appendChild(el);};
- setTimeout(()=>{splash.classList.add("hide");setTimeout(()=>splash.remove(),470);},reduced?700:2800);
- setTimeout(()=>{if(splash.isConnected)splash.remove();},4500);
-}
 window.SH123=Object.freeze({
  getSnapshot:()=>({
   state,time:t,level:levelIndex()+1,speedKmh:Number((speed*3.6).toFixed(2)),distance:Math.floor(distance),seed,
