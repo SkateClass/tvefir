@@ -51,12 +51,12 @@
 #sh123 canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #sh123 .collection{
  flex:0 0 28px;width:28px;height:var(--board-h);display:grid;
- grid-template-columns:1fr;grid-template-rows:repeat(13,minmax(0,1fr));
+ grid-template-columns:1fr;grid-template-rows:repeat(12,minmax(0,1fr));
  align-items:center;justify-items:center;gap:4px;padding:2px 0
 }
 #sh123 .collection span{
  position:relative;display:grid;place-items:center;width:26px;
- height:min(26px,calc((var(--board-h) - 48px)/13));
+ height:min(26px,calc((var(--board-h) - 48px)/12));
  min-height:0;opacity:.38;border:1px solid #7193a355;border-radius:7px;background:#152c41
 }
 #sh123 .collection span.got{opacity:1;background:#273956;border-color:#9fccff;box-shadow:0 0 8px #7b61ff33}
@@ -193,7 +193,7 @@
  <div class="landing">
   <div class="landing-card">
    <h2 class="landing-title">ТВОЙ НОЧНОЙ<br>ЗАЕЗД</h2>
-   <p class="landing-desc">Разгон, живой трафик, дорожные работы и ночной Нижний. Собирай стикеры, делай бордслайды, 50–50 по бордюрам и связывай разные трюки для дополнительных очков.</p>
+   <p class="landing-desc">Разгон, живой трафик, дорожные работы и новогодний ночной город. Собирай стикеры, делай бордслайды, 50–50 по бордюрам и связывай разные трюки для дополнительных очков.</p>
    <div class="landing-info">
     <div><b data-menu-best>0</b><small>РЕКОРД</small></div>
     <div><b>360 FLIP</b><small>OLLIE → FLIP → 360</small></div>
@@ -323,10 +323,10 @@ const URLS={
  xleb:"https://static.tildacdn.com/tild3831-6166-4335-a332-656238396562/photo.svg",
  fise:"https://static.tildacdn.com/tild3631-3664-4739-b433-353232393466/FISE-Logo-.svg"
 };
-const names=["DC","Скейтборд","Шлем","Колёса","Подвеска","Кеды DC","Худи","Наколенники","Скейт Класс","NODO","Хлебник","FISE","Ёлка"];
-const shorts=["DC","Борды","Шлемы","Колёса","Подвески","Кеды","Худи","Защита","SK","NODO","Хлебник","FISE","Ёлки"];
-const values=[300,200,200,200,240,220,220,200,350,250,280,900,250];
-const logoKeys={0:"dc",8:"sk",9:"nodo",10:"xleb",11:"fise"};
+const names=["DC","Скейтборд","Шлем","Колёса","Подвеска","Кеды DC","Худи","Наколенники","Скейт Класс","NODO","Ёлка","FISE"];
+const shorts=["DC","Борды","Шлемы","Колёса","Подвески","Кеды","Худи","Защита","SK","NODO","Ёлка","FISE"];
+const values=[300,200,200,200,240,220,220,200,350,250,280,900];
+const logoKeys={0:"dc",8:"sk",9:"nodo",11:"fise"};
 const colors=["#f17787","#62b9d4","#c49fea","#b3cfad","#f1d086","#e2e8ee","#769bdb","#e49dbb"];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lowPerf=isAndroid;
@@ -349,7 +349,7 @@ const rnd=(a,b)=>a+rng()*(b-a),choose=a=>a[Math.floor(rng()*a.length)];
 let state="ready",last=0,acc=0,t=0,visualTime=0;
 let distance=0,points=0,lives=3,speed=4.2,maxReached=4.2,scroll=0;
 let entities=[],sections=[],crossings=[],particles=[],labels=[],marks=[],cleanMarks=[],curbRails=[];
-let counts=Array(13).fill(0),bonusTotal=0,tricks=0,flips=0,treCount=0,grinds=0,hits=0;
+let counts=Array(12).fill(0),bonusTotal=0,tricks=0,flips=0,treCount=0,grinds=0,hits=0;
 let heelCount=0,shoveCount=0,curbCount=0;
 let grindEntries={ollie:0,flip:0,tre:0,heel:0,shove:0};
 let obstacleTimer=2.6,carTimer=14,bonusTimer=1,crossTimer=20,repairTimer=9,sweeperTimer=26,curbTimer=5;
@@ -463,6 +463,15 @@ function drawBrand(c,key,x,y,w,h){
   x+w/2,y+h/2+4,Math.max(6,Math.min(14,w/4)),"#fff");
  c.restore();
 }
+const TREE_URI="data:image/svg+xml;charset=utf-8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#6df0a6'/><stop offset='1' stop-color='#1a8a5c'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4fd68f'/><stop offset='1' stop-color='#127350'/></linearGradient><linearGradient id='c' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#37bd7c'/><stop offset='1' stop-color='#0c5a3e'/></linearGradient><radialGradient id='s' cx='.5' cy='.45' r='.6'><stop offset='0' stop-color='#fffbe3'/><stop offset='1' stop-color='#ffc533'/></radialGradient></defs><rect x='27' y='62' width='10' height='11' rx='2.5' fill='#8b5b3b' stroke='#4b2f1e' stroke-width='1.2'/><path d='M32 29 L58 63 L6 63 Z' fill='url(#c)' stroke='#0a4a33' stroke-width='3' stroke-linejoin='round'/><path d='M32 17 L52 44 L12 44 Z' fill='url(#b)' stroke='#0d5c40' stroke-width='3' stroke-linejoin='round'/><path d='M32 6 L46 28 L18 28 Z' fill='url(#a)' stroke='#126f4c' stroke-width='3' stroke-linejoin='round'/><path d='M22 22 Q32 28 42 22 M17 38 Q32 47 47 38 M11 57 Q32 68 53 57' fill='none' stroke='#ffe7a0' stroke-width='1.7' stroke-linecap='round'/><circle cx='27' cy='40' r='2.7' fill='#ff4f6d'/><circle cx='39' cy='44' r='2.4' fill='#ffd24a'/><circle cx='22' cy='58' r='2.8' fill='#5cc8ff'/><circle cx='36' cy='60' r='2.6' fill='#ff4f6d'/><circle cx='46' cy='56' r='2.2' fill='#ffd24a'/><circle cx='30' cy='25' r='2.1' fill='#ff86d8'/><circle cx='26.3' cy='39.2' r='.9' fill='#fff' opacity='.85'/><circle cx='21.4' cy='57.2' r='.9' fill='#fff' opacity='.85'/><circle cx='35.4' cy='59.2' r='.8' fill='#fff' opacity='.85'/><path d='M32 0.5 L34.2 5.2 L39.3 5.7 L35.5 9.1 L36.6 14.1 L32 11.5 L27.4 14.1 L28.5 9.1 L24.7 5.7 L29.8 5.2 Z' fill='url(#s)' stroke='#d79a14' stroke-width='.8' stroke-linejoin='round'/><circle cx='15' cy='50' r='1.2' fill='#fff'/><circle cx='50' cy='51' r='1.1' fill='#fff'/><circle cx='24' cy='33' r='1' fill='#fff'/><circle cx='42' cy='34' r='1' fill='#fff'/></svg>");
+const treeImg=new Image();
+treeImg.onload=()=>{try{itemSprites[10]=cached(76,76,c=>item(c,10,38,38,70));}catch(e){}};
+treeImg.src=TREE_URI;
+function drawTree(c){
+ if(treeImg.complete&&treeImg.naturalWidth){c.drawImage(treeImg,-30,-36,60,72);return;}
+ poly(c,[[0,-34],[22,-4],[-22,-4]],"#2fbf7c","#0d5c40",2);poly(c,[[0,-18],[28,18],[-28,18]],"#23a56a","#0d5c40",2);
+ poly(c,[[0,-2],[33,32],[-33,32]],"#188a58","#0a4a33",2);rr(c,-5,32,10,8,2,"#8b5b3b");star(c,0,-35,6,"#ffd24a");
+}
 function shoeItem(c,x,y,a){
  c.save();c.translate(x,y);c.rotate(a);
  poly(c,[[-24,6],[-20,-12],[-13,-20],[-3,-18],[2,-8],[16,-2],[25,3],[25,13],[-22,14]],"#375c7c","#17344c",2);
@@ -471,13 +480,10 @@ function shoeItem(c,x,y,a){
  for(let i=0;i<4;i++)line(c,-9+i*3,-6+i*2,-1+i*3,-8+i*2,"#fff7e8",1.7);
  txt(c,"DC",14,5,7,"#fff");c.restore();
 }
-const TREE_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 76"><defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe39a"/><stop offset="1" stop-color="#17855a"/></linearGradient><linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fc283"/><stop offset="1" stop-color="#0f6b4a"/></linearGradient><radialGradient id="st" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#ffc43d"/></radialGradient></defs><rect x="30" y="62" width="8" height="11" rx="1.5" fill="#8b5b3b"/><path d="M34 33 58 63H10Z" fill="url(#t2)" stroke="#0b4f38" stroke-width="1.4" stroke-linejoin="round"/><path d="M34 19 55 45H13Z" fill="url(#t1)" stroke="#0b4f38" stroke-width="1.4" stroke-linejoin="round"/><path d="M34 7 49 28H19Z" fill="url(#t1)" stroke="#0b4f38" stroke-width="1.4" stroke-linejoin="round"/><path d="M22 27 34 21 46 27M18 44 34 36 50 44M14 61 34 52 54 61" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M24 24c4 3 8-3 12 0s6 0 8-2M21 41c5 3 9-3 14 0s8-1 11-3M16 58c6 3 11-3 17 0s11-1 16-3" fill="none" stroke="#ffd45e" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1 3"/><circle cx="27" cy="25" r="2.2" fill="#ff5d73"/><circle cx="41" cy="26" r="2" fill="#6cc7ff"/><circle cx="24" cy="42" r="2.3" fill="#ffd45e"/><circle cx="38" cy="38" r="2.2" fill="#ff5d73"/><circle cx="46" cy="43" r="2" fill="#ff8fe0"/><circle cx="19" cy="59" r="2.3" fill="#6cc7ff"/><circle cx="33" cy="56" r="2.4" fill="#ff5d73"/><circle cx="49" cy="59" r="2.2" fill="#ffd45e"/><path d="m34 .5 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" fill="url(#st)" stroke="#e0a21d" stroke-width=".8" stroke-linejoin="round"/></svg>`;
-const TREE_URI="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(TREE_SVG);
-const treeImg=new Image();treeImg.src=TREE_URI;
 function item(c,id,x,y,size){
  c.save();c.translate(x,y);c.scale(size/76,size/76);
- if(id===12){if(treeImg.complete&&treeImg.naturalWidth)c.drawImage(treeImg,-34,-38,68,76);}
- else if(logoKeys[id])drawBrand(c,logoKeys[id],-34,-26,68,52);
+ if(logoKeys[id])drawBrand(c,logoKeys[id],-34,-26,68,52);
+ else if(id===10)drawTree(c);
  else if(id===1){
   c.rotate(-.32);
   [-23,23].forEach(y=>{line(c,-17,y,17,y,"#afc8d4",4);[-17,17].forEach(x=>rr(c,x-5,y-6,10,12,3,"#eee0b6","#38576c"));});
@@ -511,20 +517,20 @@ function item(c,id,x,y,size){
  c.restore();
 }
 const itemSprites=names.map((_,id)=>cached(76,76,c=>item(c,id,38,38,70)));
-treeImg.onload=()=>{itemSprites[12]=cached(76,76,c=>item(c,12,38,38,70));refreshBrand("xleb");};
-function newYearSign(c){
- const g=c.createLinearGradient(0,0,49,62);g.addColorStop(0,"#7d1c3d");g.addColorStop(.55,"#3a2350");g.addColorStop(1,"#14213f");
- rr(c,0,0,49,62,3,g,"#f1d27c",1);
- if(treeImg.complete&&treeImg.naturalWidth)c.drawImage(treeImg,12.5,3,24,27);
- txt(c,"С НОВЫМ",24.5,41,7.5,"#ffe6a1");txt(c,"ГОДОМ!",24.5,53,9,"#ffffff");
- [[6,8],[42,12],[8,30],[41,31],[10,58],[39,58]].forEach(([x,y])=>ell(c,x,y,.9,.9,"#ffffffcc"));
-}
 function refreshBrand(key){
  whiteBrands[key]=null;
  Object.keys(logoKeys).forEach(id=>{if(logoKeys[id]===key)itemSprites[id]=cached(76,76,c=>item(c,+id,38,38,70));});
  brandSigns[key]=cached(49,62,c=>{
-  if(key==="xleb"){newYearSign(c);return;}
-  const g=c.createLinearGradient(0,0,49,62);g.addColorStop(0,"#394a6b");g.addColorStop(1,"#15192d");
+  const g=c.createLinearGradient(0,0,49,62);
+  if(key==="xleb"){
+   g.addColorStop(0,"#1d5b4e");g.addColorStop(1,"#0f1f3a");
+   rr(c,0,0,49,62,3,g);rr(c,2,2,45,58,2,null,"#ffd97a99",.8);
+   star(c,24.5,12,6.5,"#ffd76a");ell(c,24.5,12,10,10,"#ffd76a22");
+   txt(c,"С НОВЫМ",24.5,29,8.2,"#fff4cf");txt(c,"ГОДОМ!",24.5,41,9.2,"#ffd76a");
+   line(c,9,47,40,47,"#ffe7a077",.8);
+   return;
+  }
+  g.addColorStop(0,"#394a6b");g.addColorStop(1,"#15192d");
   rr(c,0,0,49,62,3,g);drawBrand(c,key,3,5,43,43);txt(c,"NIZHNY",24.5,56,5,"#c7eafa");
  });
 }
@@ -766,7 +772,7 @@ const glintSprite=cached(56,82,c=>{
  image.onerror=()=>{root.dataset.fiseTransparency="unverified";};image.src=URLS.fise;
 })();
 
-/* Новогодняя музыка; звуки доски и транспорта расширены. */
+/* Звуки доски и транспорта расширены; музыка — новогодняя. */
 let audio=null,master=null,musicBus=null,fxBus=null,rollGain=null,noiseBuffer=null,grindGain=null,cityGain=null;
 let musicTimer=null,noteTime=0,musicStep=0,soundOn=true;
 function tone(f,d,v,type,bus,when,end){
@@ -797,7 +803,6 @@ function initAudio(){
    audio=new AC();master=audio.createGain();master.gain.value=soundOn?.82:0;
    const comp=audio.createDynamicsCompressor();comp.threshold.value=-15;comp.ratio.value=4;master.connect(comp);comp.connect(audio.destination);
    musicBus=audio.createGain();musicBus.gain.value=0;musicBus.connect(master);
-   {const dly=audio.createDelay(1),fb=audio.createGain(),wet=audio.createGain(),lp=audio.createBiquadFilter();dly.delayTime.value=.27;fb.gain.value=.3;wet.gain.value=.26;lp.type="lowpass";lp.frequency.value=3000;musicBus.connect(dly);dly.connect(lp);lp.connect(fb);fb.connect(dly);lp.connect(wet);wet.connect(master);}
    fxBus=audio.createGain();fxBus.gain.value=.8;fxBus.connect(master);
    rollGain=audio.createGain();rollGain.gain.value=0;rollGain.connect(master);
    grindGain=audio.createGain();grindGain.gain.value=0;grindGain.connect(master);
@@ -818,37 +823,47 @@ function syncAudio(){
  if(active&&!musicTimer){noteTime=audio.currentTime+.04;musicTimer=setInterval(scheduleMusic,40);scheduleMusic();}
  else if(!active&&musicTimer){clearInterval(musicTimer);musicTimer=null;}
 }
-const XM_CH={
- C:{pad:[60,64,67],bass:48,arp:[72,76,79,84]},F:{pad:[60,65,69],bass:53,arp:[65,69,72,77]},
- G:{pad:[59,62,67],bass:55,arp:[67,71,74,79]},Am:{pad:[57,60,64],bass:45,arp:[69,72,76,81]}
-};
-const XM_A=["C","C","C","C","F","C","C","G"],XM_B=["Am","F","C","G","Am","F","G","C"],XM_ARP=[0,1,2,3,2,1,2,1];
-const XM_MEL={};
-[[0,76,3],[4,76,3],[8,76,7],[16,76,3],[20,76,3],[24,76,7],[32,76,3],[36,79,3],[40,72,5],[46,74,2],[48,76,14],
- [64,77,3],[68,77,3],[72,77,5],[78,77,2],[80,77,3],[84,76,3],[88,76,3],[92,76,2],[94,76,2],
- [96,76,3],[100,74,3],[104,74,3],[108,76,3],[112,74,7],[120,79,8]].forEach(n=>XM_MEL[n[0]]=[n[1],n[2]]);
-function midiHz(n){return 440*Math.pow(2,(n-69)/12);}
-function bell(n,at,d,v){
- const f=midiHz(n);
- tone(f,d,v,"sine",musicBus,at);tone(f*2.005,d*.55,v*.3,"sine",musicBus,at);tone(f*4.01,d*.25,v*.1,"sine",musicBus,at);
-}
+/* Новогодняя тема: бубенцы, колокольчики, живой бит. 16 тактов в цикле. */
+const XM_MEL=new Array(256).fill(null);
+const XM_CHORDS=[];
+(function(){
+ const C5=523.25,D5=587.33,E5=659.25,F5=698.46,G5=783.99,A5=880,B5=987.77,C6=1046.5,D6=1174.66;
+ const bars=[
+  [[0,E5,4],[4,E5,4],[8,E5,8]],[[0,E5,4],[4,E5,4],[8,E5,8]],
+  [[0,E5,4],[4,G5,4],[8,C5,6],[14,D5,2]],[[0,E5,16]],
+  [[0,F5,4],[4,F5,4],[8,F5,6],[14,F5,2]],[[0,F5,4],[4,E5,4],[8,E5,4],[12,E5,2],[14,E5,2]],
+  [[0,E5,4],[4,D5,4],[8,D5,4],[12,E5,4]],[[0,D5,8],[8,G5,8]]
+ ];
+ const tones={C:[C5,E5,G5,C6],Am:[A5/2,C5,E5,A5],F:[C5,F5,A5,C6],G:[D5,G5,B5,D6]};
+ const prog=["C","Am","F","G","C","Am","F","G"];
+ const run=[[0,3,2],[2,2,2],[4,1,2],[6,2,2],[8,3,3],[11,2,1],[12,1,2],[14,2,2]];
+ prog.forEach(name=>{const set=tones[name];bars.push(run.map(([s,t,d])=>[s,set[t],d]));});
+ bars[15]=[[0,D6,2],[2,B5,2],[4,G5,2],[6,B5,2],[8,D6,4],[12,G5,4]];
+ bars.forEach((notes,bar)=>notes.forEach(([s,f,d])=>{XM_MEL[bar*16+s]=[f,d];}));
+ const defs={C:{r:130.81,p:[261.63,329.63,392]},Am:{r:110,p:[261.63,329.63,440]},F:{r:174.61,p:[261.63,349.23,440]},G:{r:98,p:[246.94,293.66,392]}};
+ ["C","C","C","C","F","C","G","G"].concat(prog).forEach(n=>XM_CHORDS.push(defs[n]));
+})();
 function scheduleMusic(){
  if(!audio||state!=="play"||audio.state!=="running")return;
  if(noteTime<audio.currentTime-.1)noteTime=audio.currentTime+.02;
  while(noteTime<audio.currentTime+.14){
-  const bpm=108+Math.min(20,levelIndex()*2.5),sd=60/bpm/4,at=noteTime;
-  const s=musicStep%256,sec=s<128?0:1,ss=s%128,bar=ss>>4,st=ss&15,ch=XM_CH[(sec?XM_B:XM_A)[bar]];
-  if(st===0)ch.pad.forEach(n=>tone(midiHz(n),sd*15,.03,"sine",musicBus,at));
-  if(st===0||st===8){tone(midiHz(ch.bass),sd*6,.11,"triangle",musicBus,at);tone(105,.12,.18,"sine",musicBus,at,48);}
-  if(st===12)tone(midiHz(ch.bass+7),sd*3,.05,"triangle",musicBus,at);
-  if(st%2===0)noise(.05,st%4===0?.05:.028,7800,musicBus,at);
-  if(sec===0){
-   const m=XM_MEL[ss];if(m)bell(m[0],at,Math.max(.35,m[1]*sd*1.1),.15);
-  }else{
-   if(st%2===0)bell(ch.arp[XM_ARP[st>>1]],at,.55,st===0?.1:.07);
-   if(st===14&&bar%2===1)bell(ch.arp[3]+12,at,.4,.04);
+  const s=musicStep%256,st=s%16,at=noteTime,ch=XM_CHORDS[s>>4];
+  const stepLen=60/(128+Math.min(24,levelIndex()*3))/4;
+  if(st%4===0)tone(140,.15,.34,"sine",musicBus,at,43);
+  if(st%8===4){noise(.08,.12,2300,musicBus,at);tone(190,.07,.1,"triangle",musicBus,at,80);}
+  if(st%2===0)noise(.03,.045,7400,musicBus,at);
+  if(st%4===2)noise(.07,.05,9200,musicBus,at);
+  if(st%4===0)tone(ch.r,.2,.15,"triangle",musicBus,at);
+  if(st%4===2){tone(ch.r*2,.14,.11,"triangle",musicBus,at);ch.p.forEach(f=>tone(f,.13,.026,"triangle",musicBus,at));}
+  if(s%32===0)[2093,2637,3136].forEach((f,i)=>tone(f,.22,.018,"sine",musicBus,at+i*.04));
+  const m=XM_MEL[s];
+  if(m){
+   const d=Math.min(.7,m[1]*stepLen*.95);
+   tone(m[0],d,.125,"triangle",musicBus,at+.008);
+   tone(m[0]*2,Math.min(.35,d),.04,"sine",musicBus,at+.008);
+   tone(m[0]*3,.09,.012,"sine",musicBus,at+.008);
   }
-  musicStep++;noteTime+=sd;
+  musicStep++;noteTime+=stepLen;
  }
 }
 function sfx(type,x=210){
@@ -1084,10 +1099,70 @@ function vehicleLights(e){
  for(let i=0;i<3;i++){line(ctx,-24,rear+21+i*9,-5,rear+22+i*9,"#ff7898",1);line(ctx,6,rear+25+i*9,25,rear+26+i*9,"#ff7898",1);}
  ctx.restore();
 }
+/* Новогодние огни: фонари вдоль дороги, свет и гирлянды между ними. */
+const BULB_COLORS=["#ff4d6a","#ffd54a","#5cffa0","#58c8ff","#ff86d8"];
+const BULB_GLOWS=BULB_COLORS.map(c=>makeGlow(c+"cc"));
+const LAMP_STEP=170,LAMP_PX_L=64,LAMP_PX_R=356,LAMP_HX_L=92,LAMP_HX_R=328;
+function lampHash(k){let x=Math.imul(k|0,374761393)^0x9e3779b9;x=Math.imul(x^(x>>>13),1274126177);return((x^(x>>>16))>>>0)/4294967296;}
+function eachLamp(fn){
+ for(let y=scroll%LAMP_STEP-LAMP_STEP,k=Math.floor(scroll/LAMP_STEP);y<H+LAMP_STEP;y+=LAMP_STEP,k--)fn(y,k);
+}
+function lampsGlow(){
+ ctx.save();if(!lowPerf)ctx.globalCompositeOperation="lighter";
+ eachLamp((y,k)=>{
+  const fl=reduced?1:.88+.08*Math.sin(visualTime*2.4+k*1.9)+.04*Math.sin(visualTime*8.7+k*3.1);
+  [[LAMP_HX_L,1],[LAMP_HX_R,-1]].forEach(([hx,dir])=>{
+   ctx.globalAlpha=.5*fl;ctx.drawImage(warmLight,hx-60,y-52,120,120);
+   ctx.globalAlpha=.3*fl;ctx.drawImage(warmLight,hx+dir*34-78,y-44,156,104);
+   ctx.globalAlpha=.1*fl;ctx.drawImage(warmLight,hx+dir*70-88,y-34,176,84);
+  });
+ });
+ ctx.restore();ctx.globalAlpha=1;
+}
+function bulb(x,y,i,k,r){
+ const ci=i%BULB_COLORS.length,b=reduced?.8:.2+.8*(.5+.5*Math.sin(visualTime*4.4+i*2.1+k*1.3));
+ ctx.globalAlpha=.5+.5*b;ell(ctx,x,y,r,r,BULB_COLORS[ci]);
+ if(!lowPerf){ctx.globalAlpha=.18+.62*b;ctx.drawImage(BULB_GLOWS[ci],x-9,y-9,18,18);}
+ ctx.globalAlpha=1;
+}
+function garland(y,k){
+ const mid=210,sag=19;
+ ctx.save();ctx.lineCap="round";
+ for(let seg=0;seg<2;seg++){
+  const ax=seg?mid:LAMP_HX_L,bx=seg?LAMP_HX_R:mid,cx=(ax+bx)/2,cy=y+sag*2;
+  ctx.globalAlpha=.3;ctx.strokeStyle="#020b18";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ax+3,y+7);ctx.quadraticCurveTo(cx+3,cy+7,bx+3,y+7);ctx.stroke();
+  ctx.globalAlpha=1;ctx.strokeStyle="#1f3347";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax,y);ctx.quadraticCurveTo(cx,cy,bx,y);ctx.stroke();
+  for(let n=0;n<10;n++){
+   const u=(n+.5)/10,p=1-u,px=p*p*ax+2*p*u*cx+u*u*bx,py=p*p*y+2*p*u*cy+u*u*y;
+   bulb(px,py+1.5,n+seg*10,k,2);
+  }
+ }
+ ctx.restore();
+}
+function lampsOverhead(){
+ eachLamp((y,k)=>{
+  [[LAMP_PX_L,LAMP_HX_L],[LAMP_PX_R,LAMP_HX_R]].forEach(([px,hx],side)=>{
+   ctx.globalAlpha=.35;line(ctx,px+3,y+5,hx+3,y+5,"#020b18",4);ctx.globalAlpha=1;
+   line(ctx,px,y,hx,y,"#5d7589",3.2);line(ctx,px,y-1,hx,y-1,"#a8c0d0",1.2);
+   ell(ctx,px,y,5.4,5.4,"#2f4357","#8aa6b8",1);ell(ctx,px,y,2.2,2.2,"#b9d0de");
+   rr(ctx,hx-7,y-5,14,10,4,"#fff1bd","#8b7440",1);rr(ctx,hx-4,y-3,8,6,3,"#ffffffdd");
+   for(let n=1;n<=3;n++)bulb(px+(hx-px)*n*.22,y+3.2,n+side*3,k,1.5);
+  });
+  if(lampHash(k)<.34)garland(y,k);
+ });
+}
 function drawAdvertising(x,y,index,kind){
  const key=["dc","sk","nodo","xleb","fise"][index],sprite=brandSigns[key];
  if(sprite)ctx.drawImage(sprite,x+4,y+21,49,62);
- if(index===3)frameBulbs(x+4,y+21,49,62,kind);
+ if(key==="xleb"){
+  for(let i=0;i<6;i++){
+   const b=reduced?.8:.25+.75*(.5+.5*Math.sin(visualTime*4.6+i*1.9+index));
+   const bx=x+10.5+i*6.4,by=y+21+50+(i%2)*2.4,ci=i%BULB_COLORS.length;
+   ctx.globalAlpha=.55+.45*b;ell(ctx,bx,by,1.5,1.5,BULB_COLORS[ci]);
+   if(!lowPerf){ctx.globalAlpha=.2+.55*b;ctx.drawImage(BULB_GLOWS[ci],bx-7,by-7,14,14);}
+  }
+  ctx.globalAlpha=1;
+ }
  if(!reduced&&!isAndroid&&renderScale>1.05){
   const phase=(visualTime*.2+index*.27+kind*.11)%1;
   if(phase<.28){
@@ -1096,60 +1171,6 @@ function drawAdvertising(x,y,index,kind){
    ctx.drawImage(glintSprite,x-40+phase/.28*95,y+13,56,82);ctx.restore();
   }
  }
-}
-/* ===== Новогодний свет: фонари вдоль дороги и гирлянды ===== */
-const BULB_COLORS=["#ff5d73","#ffd45e","#6ee7a8","#6cc7ff","#ff8fe0"];
-const bulbGlow=BULB_COLORS.map(c=>makeGlow(c+"cc"));
-const LAMP_STEP=170;
-function bulb(x,y,r,i,k,speed,glow=true){
- const ci=(((i+(k&3))%5)+5)%5;
- const p=reduced?.8:Math.pow(.5+.5*Math.sin(visualTime*speed+i*1.83+k*.9),2);
- const a=.28+.72*p;
- if(glow&&!lowPerf&&p>.2){ctx.globalAlpha=Math.min(1,p*.85);ctx.drawImage(bulbGlow[ci],x-r*4.2,y-r*4.2,r*8.4,r*8.4);}
- ctx.globalAlpha=a;ell(ctx,x,y,r,r,BULB_COLORS[ci]);
- if(a>.7)ell(ctx,x-r*.3,y-r*.3,r*.35,r*.35,"#ffffffcc");
- ctx.globalAlpha=1;
-}
-function frameBulbs(x,y,w,h,k){
- const pts=[];
- for(let i=0;i<=4;i++){pts.push([x+i*w/4,y]);pts.push([x+i*w/4,y+h]);}
- for(let j=1;j<4;j++){pts.push([x,y+j*h/4]);pts.push([x+w,y+j*h/4]);}
- pts.forEach((p,i)=>bulb(p[0],p[1],1.5,i,k,3.4,false));
-}
-function lampPost(x,y,dir,k){
- const hx=x+dir*25,hy=y-2;
- ctx.globalAlpha=isAndroid?.34:.42;ctx.drawImage(warmLight,hx-60+dir*6,hy-85,120,170);
- ctx.globalAlpha=.85;ctx.drawImage(warmLight,hx-22,hy-22,44,44);
- ctx.globalAlpha=.22;ctx.drawImage(warmLight,x-dir*14-34,hy-34,68,68);
- ctx.globalAlpha=1;
- ell(ctx,x+2,y+3,6,4,"#02081855");
- line(ctx,x+1,y+3,hx+1,hy+3,"#02081866",4);
- ell(ctx,x,y,5,5,"#33485b","#9fb6c6",1);
- line(ctx,x,y,hx,hy,"#6a8194",3);line(ctx,x,y-1,hx,hy-1,"#b8cbd8",1);
- rr(ctx,hx-6,hy-4,12,8,3,"#fff0b8","#a58c52",1);
- ell(ctx,hx,hy,3,2.2,"#ffffff");
- for(let i=0;i<3;i++)bulb(x+dir*(8+i*6.5),y+(hy-y)*((8+i*6.5)/25)-1.6,1.3,i+k,k,3,false);
-}
-function lampLoop(fn){
- for(let y=scroll%LAMP_STEP-LAMP_STEP,k=Math.floor(scroll/LAMP_STEP);y<H+60;y+=LAMP_STEP,k--){
-  const cy=y+LAMP_STEP/2;if(cy<-70||cy>H+70)continue;fn(cy,k);
- }
-}
-function drawLamps(){lampLoop((cy,k)=>{lampPost(63,cy,1,k);lampPost(357,cy,-1,k);});}
-function garland(x1,y1,x2,y2,k){
- const sag=15,mx=(x1+x2)/2,cyc=y1+sag*2;
- ctx.save();
- ctx.strokeStyle="#02081833";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1+3,y1+7);ctx.quadraticCurveTo(mx+3,cyc+7,x2+3,y2+7);ctx.stroke();
- ctx.strokeStyle="#0b1829";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx,cyc,x2,y2);ctx.stroke();
- ctx.restore();
- const n=15;
- for(let i=1;i<n;i++){
-  const t=i/n,u=1-t,x=u*u*x1+2*u*t*mx+t*t*x2,y=u*u*y1+2*u*t*cyc+t*t*y2;
-  bulb(x,y+1.6,2.1,i,k,4.2);
- }
-}
-function overheadLights(){
- lampLoop((cy,k)=>{if((((k%4)+4)%4)===1)garland(88,cy-2,332,cy-2,k);});
 }
 function roadScene(){
  ctx.fillStyle="#102238";ctx.fillRect(0,0,W,H);
@@ -1165,11 +1186,11 @@ function roadScene(){
   }
   ctx.globalAlpha=1;
  }
+ lampsGlow();
  cleanMarks.forEach(m=>{ctx.globalAlpha=Math.max(0,.2-m.age*.018);rr(ctx,m.x-19,m.y,38,m.len,2,"#78a1a6");});ctx.globalAlpha=1;
  for(let y=scroll%48-48;y<H;y+=48){rr(ctx,58,y,10,44,2,"#899aa3");rr(ctx,352,y,10,44,2,"#899aa3");}
  line(ctx,78,0,78,H,"#bdd0ce",2);line(ctx,342,0,342,H,"#bdd0ce",2);
  for(let y=scroll%104-104;y<H;y+=104){rr(ctx,161,y,4,55,2,"#d1d9c9");rr(ctx,255,y,4,55,2,"#d1d9c9");}
- drawLamps();
  crossings.forEach(c=>{
   if(c.y<-100||c.y>H+100)return;
   for(let x=82;x<339;x+=29)rr(ctx,x,c.y-31,19,62,1,"#d0d7ca");
@@ -1228,7 +1249,7 @@ function play(){
 function reset(){
  freshRandom();t=distance=points=scroll=0;lives=3;speed=maxReached=4.2;
  entities=[];sections=[];crossings=[];particles=[];labels=[];marks=[];cleanMarks=[];curbRails=[];
- counts=Array(13).fill(0);bonusTotal=tricks=flips=treCount=grinds=hits=heelCount=shoveCount=curbCount=0;
+ counts=Array(12).fill(0);bonusTotal=tricks=flips=treCount=grinds=hits=heelCount=shoveCount=curbCount=0;
  grindEntries={ollie:0,flip:0,tre:0,heel:0,shove:0};
  obstacleTimer=rnd(2.1,3.1);carTimer=rnd(13,17);bonusTimer=rnd(.6,1.3);crossTimer=rnd(18,24);repairTimer=rnd(8,11);sweeperTimer=rnd(24,30);curbTimer=4;
  repairRequested=false;repairTryTimer=0;repairWaitStart=0;
@@ -1275,7 +1296,7 @@ function burst(x,y,color,n){
 function collect(e){
  e.hit=true;counts[e.id]++;bonusTotal++;points+=values[e.id];
  const heal=(e.id===1||e.id===3)&&lives<CFG.maxLives;if(heal)lives++;
- label(e.x,e.y-28,e.id===11?"FISE +900":e.id===12?"ЁЛКА +"+values[12]:"+"+values[e.id]+(heal?" · +1 ♥":""),e.id===11?"#dccbff":heal?"#e1ffb7":"#c8efff");
+ label(e.x,e.y-28,e.id===11?"FISE +900":"+"+values[e.id]+(heal?" · +1 ♥":""),e.id===11?"#dccbff":heal?"#e1ffb7":"#c8efff");
  sfx(e.id===11?"fise":heal?"heal":"collect");burst(e.x,e.y,e.id===11?"#b7a4ff":"#d3f8b9",18);haptic(e.id===11?"medium":"light");hud();
 }
 function damage(e){
@@ -1455,7 +1476,7 @@ function spawnSweeper(){
 }
 function spawnBonus(){
  const opts=sections.length?[LANES[sections[0].safe]]:LANES.filter(x=>!entities.some(e=>e.type!=="bonus"&&e.y<70&&e.y>-175&&Math.abs(e.x-x)<56));
- if(!opts.length||!canAdd())return;let id=choose([0,2,4,5,6,7,8,9,10,12,12,12,12]);
+ if(!opts.length||!canAdd())return;let id=choose([0,2,4,5,6,7,8,9,10,10,10]);
  if(t-lastHealSpawn>=CFG.healInterval&&rng()<CFG.healChance){id=choose([1,3]);lastHealSpawn=t;}
  addBonus(id,choose(opts)+rnd(-5,5),-65);
 }
@@ -1696,7 +1717,7 @@ function draw(){
  visible.filter(isVehicle).forEach(vehicleLights);visible.push({type:"rider",y:PY});
  visible.sort((a,b)=>a.y-b.y).forEach(e=>e.type==="rider"?drawRider():entity(e));
  particles.forEach(p=>{ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size);});ctx.globalAlpha=1;
- overheadLights();
+ lampsOverhead();
  labels.forEach(a=>{
   ctx.globalAlpha=Math.min(1,a.life*2);ctx.font="800 11px Manrope,Arial";ctx.textAlign="center";ctx.lineWidth=3;ctx.strokeStyle="#071a30";
   const x=clamp(a.x,90,330);ctx.strokeText(a.text,x,a.y);ctx.fillStyle=a.color;ctx.fillText(a.text,x,a.y);
@@ -1828,7 +1849,7 @@ function localIcon(id){try{return itemSprites[id].toDataURL();}catch(e){return "
 names.forEach((name,id)=>{
  const el=document.createElement("span");el.title=name+" · "+values[id]+" очков";
  const img=new Image();img.alt=name;const key=logoKeys[id];if(key&&key!=="fise")img.className="brand-icon";
- img.onerror=function(){this.onerror=null;const url=localIcon(id);if(url)this.src=url;};img.src=id===12?TREE_URI:key?URLS[key]:localIcon(id);
+ img.onerror=function(){this.onerror=null;const url=localIcon(id);if(url)this.src=url;};img.src=key?URLS[key]:(id===10?TREE_URI:localIcon(id));
  const count=document.createElement("em");el.append(img,count);$("[data-collection]").appendChild(el);collectionEls.push({box:el,count});
 });
 [
